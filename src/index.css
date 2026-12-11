@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@layer base {
+  :root {
+    --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --rp-bg: #040911;
+    --rp-glass: rgba(8, 14, 23, 0.84);
+    --rp-glass-strong: rgba(7, 12, 20, 0.92);
+    --rp-border: rgba(148, 226, 213, 0.14);
+    --rp-border-strong: rgba(56, 242, 200, 0.34);
+    --rp-cyan: #2ee6c5;
+    --rp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--rp-bg);
+    font-family: var(--font-sans);
+    color: #e6f1f5;
+    overflow-x: hidden;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+    .no-print {
+      display: none !important;
+    }
+    .print-surface {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* Reusable named text styles */
+.heading-1 {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.heading-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.heading-5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.body-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.body-5 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+.rp-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark smoked glass surfaces without heavy backdrop-filter over WebGL */
+.rp-glass {
+  background-color: var(--rp-glass);
+  border: 1px solid var(--rp-border);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.rp-glass-elevated {
+  background-color: var(--rp-glass-strong);
+  border: 1px solid var(--rp-border-strong);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(103, 232, 249, 0.14);
+}
+
+.rp-transition {
+  transition-timing-function: var(--rp-ease);
+}
+
+/* Custom subtle range slider */
+.rp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.22);
+  outline: none;
+}
+
+.rp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #2ee6c5;
+  border: 2px solid #041017;
+  box-shadow: 0 0 10px rgba(46, 230, 197, 0.65);
+  cursor: pointer;
+  transition: transform 200ms var(--rp-ease);
+}
+
+.rp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.rp-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #2ee6c5;
+  border: 2px solid #041017;
+  box-shadow: 0 0 10px rgba(46, 230, 197, 0.65);
+  cursor: pointer;
+}
+
+.rp-slider:focus-visible {
+  outline: 2px solid #2ee6c5;
+  outline-offset: 4px;
+}
+
+/* Subtle MapLibre attribution styling so it blends cleanly into nocturnal map */
+.maplibregl-ctrl-attrib {
+  background: rgba(5, 11, 18, 0.72) !important;
+  color: rgba(186, 209, 219, 0.65) !important;
+  font-size: 10px !important;
+  border-radius: 6px 0 0 0 !important;
+  padding: 2px 6px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: rgba(125, 227, 211, 0.75) !important;
+}
+
+.maplibregl-canvas:focus {
+  outline: none;
+}
+
+/* Ensure Google Maps 3D web component always fills parent */
+gmp-map-3d {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom thin dark scrollbar inside collapsible incident feed */
+.rp-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.rp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rp-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 226, 213, 0.2);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-transition,
+  .rp-slider::-webkit-slider-thumb {
+    transition-duration: 0.01ms !important;
+  }
+}

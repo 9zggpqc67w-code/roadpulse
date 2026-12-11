@@ -1,0 +1,13 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+httpx==0.28.1
+PyJWT==2.10.1
+python-multipart==0.0.20
+pillow==11.1.0
+# YOLOv8 computer vision inference (CPU-compatible for Render / Docker)
+ultralytics==8.3.70
+opencv-python-headless==4.11.0.86
+numpy==1.26.4

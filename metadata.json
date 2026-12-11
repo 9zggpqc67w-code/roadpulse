@@ -1,0 +1,6 @@
+{
+  "name": "RoadPulse",
+  "description": "Cinematic 3D holographic digital twin for road surface monitoring and predictive infrastructure intelligence in Rajarajeshwari Nagar, Bengaluru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

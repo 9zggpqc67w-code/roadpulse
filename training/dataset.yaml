@@ -1,0 +1,17 @@
+# RoadPulse YOLOv8 Dataset Configuration
+# Start cleanly with single-class pothole detection (`0: pothole`) for high precision.
+# Expand classes only after collecting at least 300+ verified labeled examples per new class.
+
+path: ./dataset_split
+train: images/train
+val: images/val
+test: images/test
+
+nc: 1
+names:
+  0: pothole
+  # Future expansion classes (uncomment & increment nc only when labeled data is ready):
+  # 1: surface-crack
+  # 2: road-depression
+  # 3: uneven-surface
+  # 4: surface-deterioration
